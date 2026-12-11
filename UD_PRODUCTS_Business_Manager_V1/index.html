@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b43"><meta name="description" content="UD PRODUCTS Business Manager">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<title>UD PRODUCTS Business Manager</title>
+<style>
+:root{--green:#176b43;--dark:#104b31;--mint:#eaf5ee;--bg:#f4f7f5;--ink:#1b2b22;--muted:#718078;--line:#e2eae5;--red:#b83d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,var(--dark),#218354);color:white;padding:18px 18px 22px;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #1235}
+.head{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border:2px solid #b8e0c5;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:18px}.head h1{font-size:17px;margin:0}.head small{opacity:.8}.sync{margin-left:auto;font-size:11px;background:#ffffff22;padding:6px 9px;border-radius:20px}
+main{max-width:980px;margin:auto;padding:16px 14px 90px}.welcome{margin:2px 2px 16px}.welcome h2{margin:0;font-size:21px}.welcome p{margin:4px 0;color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;min-height:95px}.metric span{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:21px;margin-top:8px}.metric em{font-size:11px;color:var(--green);font-style:normal}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:14px}.panel h3{margin:0 0 12px;font-size:16px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{border:1px solid var(--line);background:#fbfdfb;border-radius:12px;padding:12px 7px;text-align:center;font-size:12px;color:var(--ink);cursor:pointer}.action b{display:block;font-size:20px;margin-bottom:5px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:8}nav button{border:0;background:none;color:var(--muted);font-size:10px;padding:4px 8px;cursor:pointer}nav button.active{color:var(--green);font-weight:800}nav b{display:block;font-size:18px;margin-bottom:2px}
+.page-title{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}.page-title h2{margin:0;font-size:20px}.btn{border:0;background:var(--green);color:white;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}.btn.secondary{background:var(--mint);color:var(--green)}.btn.danger{background:#fff0f0;color:var(--red)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d9e4dd;border-radius:10px;background:white;font:inherit;color:var(--ink);margin-top:5px}label{display:block;font-size:12px;color:var(--muted);margin:10px 0}form .btn{margin-top:12px;width:100%}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.tablewrap{overflow:auto}.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}.pill{display:inline-block;background:var(--mint);color:var(--green);border-radius:20px;padding:3px 8px;font-size:11px}
+.hidden{display:none!important}.note{font-size:12px;color:var(--muted);line-height:1.5}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(6,1fr)}main{padding-top:24px}.mobile-only{display:none}}
+</style></head>
+<body>
+<header><div class="head"><div class="logo">UD</div><div><h1>UD PRODUCTS</h1><small>Business Manager</small></div><div class="sync" id="syncState">● Offline-ready</div></div></header>
+<main>
+<section id="dashboard">
+<div class="welcome"><h2>Business Overview</h2><p id="today"></p></div>
+<div class="cards">
+<div class="metric"><span>Total Sales</span><strong id="mSales">Rs. 0.00</strong><em>Recorded invoices</em></div>
+<div class="metric"><span>Gross Profit</span><strong id="mGross">Rs. 0.00</strong><em>Sales less product cost</em></div>
+<div class="metric"><span>Net Profit*</span><strong id="mNet">Rs. 0.00</strong><em>Gross profit less expenses</em></div>
+<div class="metric"><span>Cash + HNB Bank</span><strong id="mCash">Rs. 0.00</strong><em>Opening balance + movements</em></div>
+</div>
+<div class="panel"><h3>Quick Actions</h3><div class="actions">
+<button class="action" onclick="openPage('purchases')"><b>＋</b>Purchase</button>
+<button class="action" onclick="openPage('mixer')"><b>⚙</b>Mixer Batch</button>
+<button class="action" onclick="openPage('production')"><b>▣</b>Production</button>
+<button class="action" onclick="openPage('sales')"><b>🧾</b>New Sale</button>
+<button class="action" onclick="openPage('expenses')"><b>↗</b>Expense</button>
+<button class="action" onclick="openPage('reports')"><b>▤</b>Reports</button>
+</div></div>
+<div class="panel"><h3>Product Performance</h3><div id="productCards" class="cards"></div></div>
+<div class="panel"><h3>Recent Activity</h3><div id="recent"></div></div>
+<p class="note">* Net Profit shown here is a simple operational estimate. Full double-entry accounting, tax treatment, bank reconciliation and audit reports require the next development stage.</p>
+</section>
+<section id="workspace" class="hidden"><div class="page-title"><h2 id="pageHeading">Stock</h2><button class="btn secondary" onclick="openPage('dashboard')">← Home</button></div><div id="pageContent"></div></section>
+</main>
+<nav>
+<button class="active" data-page="dashboard" onclick="openPage('dashboard')"><b>⌂</b>Home</button>
+<button data-page="stock" onclick="openPage('stock')"><b>▦</b>Stock</button>
+<button data-page="sales" onclick="openPage('sales')"><b>🧾</b>Sales</button>
+<button data-page="cashbook" onclick="openPage('cashbook')"><b>⇄</b>Cashbook</button>
+<button data-page="reports" onclick="openPage('reports')"><b>▤</b>Reports</button>
+</nav>
+<script src="app.js"></script>
+</body></html>
